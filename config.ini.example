@@ -1,0 +1,13 @@
+````
+; VOORBEELD van het instellingenbestand.
+; Kopieer dit bestand naar "config.ini" en pas de waarden aan.
+; config.ini zelf staat in .gitignore en komt dus NIET in Git.
+
+[database]
+; Pad naar het SQLite-bestand (wordt aangemaakt als het nog niet bestaat)
+pad = data/films.db
+
+[export]
+; Map waarin de csv-rapporten worden opgeslagen
+map = exports
+````
