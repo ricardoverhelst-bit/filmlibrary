@@ -1,0 +1,21 @@
+````
+# Virtual environment (wordt niet meegeleverd, wel requirements.txt)
+venv/
+.venv/
+
+# Persoonlijk instellingenbestand (bevat paden/gevoelige data)
+config.ini
+
+# Echte database en exports van de gebruiker
+data/
+exports/
+
+# Python-rommel
+__pycache__/
+*.pyc
+
+# Editor-instellingen
+.vscode/
+.spyproject/
+.idea/
+````
