@@ -2,7 +2,7 @@
 
 De rest van de applicatie praat met deze klasse en hoeft geen SQL te kennen.
 """
-from filmlibrary.models import Regisseur
+from app.models import Film, Regisseur
 
 
 class FilmRepository:
@@ -29,3 +29,17 @@ class FilmRepository:
             "SELECT id, naam, geboortejaar FROM regisseurs ORDER BY naam"
         ).fetchall()
         return [Regisseur(r["naam"], r["geboortejaar"], r["id"]) for r in rijen]
+
+    # ---------- Films ----------
+
+    def voeg_film_toe(self, film):
+        """Voeg een film toe (nieuwe rij in de database)."""
+        cursor = self.verbinding.execute(
+            """INSERT INTO films (titel, jaar, genre, regisseur_id, beoordeling, gezien)
+               VALUES (?, ?, ?, ?, ?, ?)""",
+            (film.titel, film.jaar, film.genre, film.regisseur_id,
+             film.beoordeling, int(film.gezien)),
+        )
+        self.verbinding.commit()
+        film.id = cursor.lastrowid
+        return film
