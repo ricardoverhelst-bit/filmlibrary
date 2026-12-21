@@ -67,3 +67,12 @@ class FilmRepository:
                  r["beoordeling"], bool(r["gezien"]), r["id"], r["regisseur_naam"])
             for r in rijen
         ]
+    
+    def markeer_als_gezien(self, film_id, beoordeling):
+       """Wijzig een bestaande rij: film is gezien en krijgt een score."""
+       cursor = self.verbinding.execute(
+           "UPDATE films SET gezien = 1, beoordeling = ? WHERE id = ?",
+           (beoordeling, film_id),
+       )
+       self.verbinding.commit()
+       return cursor.rowcount  # aantal gewijzigde rijen (0 = id bestaat niet)
