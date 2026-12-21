@@ -44,18 +44,24 @@ class FilmRepository:
         film.id = cursor.lastrowid
         return film
 
-    def haal_films_op(self):
-        """Geef alle films terug, samen met de naam van de regisseur.
+    def haal_films_op(self, zoekterm=None):
+        """Geef films terug, eventueel gefilterd op een stuk van de titel.
 
         We gebruiken een JOIN om meteen de naam van de regisseur mee te nemen.
         """
-        rijen = self.verbinding.execute(
-            """SELECT f.id, f.titel, f.jaar, f.genre, f.regisseur_id,
-                      f.beoordeling, f.gezien, r.naam AS regisseur_naam
-               FROM films f
-               JOIN regisseurs r ON r.id = f.regisseur_id
-               ORDER BY f.titel"""
-        ).fetchall()
+        sql = """
+            SELECT f.id, f.titel, f.jaar, f.genre, f.regisseur_id,
+                   f.beoordeling, f.gezien, r.naam AS regisseur_naam
+            FROM films f
+            JOIN regisseurs r ON r.id = f.regisseur_id
+        """
+        parameters = ()
+        if zoekterm:
+            sql += " WHERE f.titel LIKE ?"
+            parameters = (f"%{zoekterm}%",)
+        sql += " ORDER BY f.titel"
+
+        rijen = self.verbinding.execute(sql, parameters).fetchall()
         return [
             Film(r["titel"], r["jaar"], r["genre"], r["regisseur_id"],
                  r["beoordeling"], bool(r["gezien"]), r["id"], r["regisseur_naam"])
