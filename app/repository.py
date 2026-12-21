@@ -76,3 +76,15 @@ class FilmRepository:
        )
        self.verbinding.commit()
        return cursor.rowcount  # aantal gewijzigde rijen (0 = id bestaat niet)
+   
+    def verwijder_film(self, film_id):
+        """Verwijder een film. Geeft het aantal verwijderde rijen terug."""
+        cursor = self.verbinding.execute(
+            "DELETE FROM films WHERE id = ?", (film_id,)
+        )
+        self.verbinding.commit()
+        return cursor.rowcount
+
+    def aantal_films(self):
+        """Hoeveel films zitten er in de database?"""
+        return self.verbinding.execute("SELECT COUNT(*) FROM films").fetchone()[0]
