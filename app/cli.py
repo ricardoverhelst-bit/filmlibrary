@@ -1,7 +1,22 @@
 """De interactie met de gebruiker via de terminal (menu)."""
 from tabulate import tabulate
 
+from app.export import exporteer_naar_csv
 from app.models import Film, Regisseur
+from app.voorbeelddata import laad_voorbeelddata
+
+MENU = """
+===== FILMLIBRARY =====
+1. Toon alle films
+2. Zoek film op titel
+3. Regisseur toevoegen
+4. Film toevoegen
+5. Film markeren als gezien (+ score)
+6. Film verwijderen
+7. Exporteer naar csv
+8. Voorbeelddata laden
+0. Stoppen
+"""
 
 
 def vraag_getal(vraag, minimum=None, maximum=None):
@@ -89,3 +104,46 @@ def actie_verwijder(repository):
             print("Film verwijderd.")
         else:
             print("Geen film met dat ID.")
+            
+
+
+def actie_export(repository, config):
+    pad = exporteer_naar_csv(repository.haal_films_op(), config["export_map"])
+    print(f"Rapport opgeslagen als: {pad}")
+
+
+def actie_voorbeelddata(repository):
+    if repository.aantal_films() > 0:
+        print("De database bevat al films; voorbeelddata wordt niet geladen.")
+        return
+    laad_voorbeelddata(repository)
+    print("Voorbeelddata geladen.")
+
+
+def start_menu(repository, config):
+    """Hoofdlus: toon het menu en voer de gekozen actie uit."""
+    while True:
+        print(MENU)
+        keuze = input("Maak een keuze: ").strip()
+
+        if keuze == "1":
+            toon_films(repository.haal_films_op())
+        elif keuze == "2":
+            actie_zoek(repository)
+        elif keuze == "3":
+            actie_regisseur_toevoegen(repository)
+        elif keuze == "4":
+            actie_film_toevoegen(repository)
+        elif keuze == "5":
+            actie_markeer_gezien(repository)
+        elif keuze == "6":
+            actie_verwijder(repository)
+        elif keuze == "7":
+            actie_export(repository, config)
+        elif keuze == "8":
+            actie_voorbeelddata(repository)
+        elif keuze == "0":
+            print("Tot ziens!")
+            break
+        else:
+            print("Ongeldige keuze, probeer opnieuw.")
