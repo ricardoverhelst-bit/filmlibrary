@@ -1,4 +1,4 @@
-````
+
 # Virtual environment (wordt niet meegeleverd, wel requirements.txt)
 venv/
 .venv/
@@ -18,4 +18,3 @@ __pycache__/
 .vscode/
 .spyproject/
 .idea/
-````
